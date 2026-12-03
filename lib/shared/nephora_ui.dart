@@ -285,3 +285,54 @@ class NephoraPillBadge extends StatelessWidget {
     );
   }
 }
+
+class NephoraPeriodDropdown extends StatelessWidget {
+  final String value;
+  final List<String> items;
+  final ValueChanged<String?> onChanged;
+
+  const NephoraPeriodDropdown({
+    super.key,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 40,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: NephoraColors.primarySoft,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: NephoraColors.primary.withValues(alpha: 0.16),
+        ),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: value,
+          isExpanded: true,
+          borderRadius: BorderRadius.circular(16),
+          dropdownColor: Colors.white,
+          icon: const Icon(
+            Icons.keyboard_arrow_down_rounded,
+            size: 20,
+            color: NephoraColors.primaryDeep,
+          ),
+          style: const TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 13.5,
+            fontWeight: FontWeight.w500,
+            color: NephoraColors.navy,
+          ),
+          items: items.map((item) {
+            return DropdownMenuItem<String>(value: item, child: Text(item));
+          }).toList(),
+          onChanged: onChanged,
+        ),
+      ),
+    );
+  }
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dashboard/dashboard_page.dart';
 import 'pantau_hd/pantau_hd_page.dart';
+import 'riwayat_hd/riwayat_hd_page.dart';
 import 'setelan/setelan_page.dart';
 import 'shared/nephora_ui.dart';
 import 'splash_screen/splash_screen.dart';
@@ -38,8 +39,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-/// Shell sementara untuk menampilkan fitur Tiwi (Dashboard, Pantau HD, Setelan)
-/// sebelum integrasi navbar utama & halaman Riwayat oleh Rani.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -56,9 +55,10 @@ class _HomePageState extends State<HomePage> {
     final pages = [
       DashboardPage(
         key: ValueKey('dashboard_$_profileRevision'),
-        onOpenPantauHd: () => setState(() => _selectedIndex = 1),
-        onOpenSetelan: () => setState(() => _selectedIndex = 2),
+        onOpenPantauHd: () => setState(() => _selectedIndex = 2),
+        onOpenSetelan: () => setState(() => _selectedIndex = 3),
       ),
+      RiwayatHdPage(onBack: () => setState(() => _selectedIndex = 0)),
       PantauHdPage(
         key: ValueKey('pantau_$_profileRevision'),
         showBackButton: true,
@@ -101,16 +101,22 @@ class _HomePageState extends State<HomePage> {
                 onTap: () => setState(() => _selectedIndex = 0),
               ),
               _NavItem(
-                icon: Icons.monitor_heart_rounded,
-                label: 'Pantau HD',
+                icon: Icons.receipt_long_rounded,
+                label: 'Riwayat HD',
                 selected: _selectedIndex == 1,
                 onTap: () => setState(() => _selectedIndex = 1),
               ),
               _NavItem(
-                icon: Icons.settings_rounded,
-                label: 'Setelan',
+                icon: Icons.smart_toy_outlined,
+                label: 'Pantau HD',
                 selected: _selectedIndex == 2,
                 onTap: () => setState(() => _selectedIndex = 2),
+              ),
+              _NavItem(
+                icon: Icons.settings_rounded,
+                label: 'Pengaturan',
+                selected: _selectedIndex == 3,
+                onTap: () => setState(() => _selectedIndex = 3),
               ),
             ],
           ),
@@ -124,50 +130,67 @@ class _NavItem extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const _NavItem({
     required this.icon,
     required this.label,
     required this.selected,
-    required this.onTap,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(vertical: 9),
-          decoration: BoxDecoration(
-            color: selected ? NephoraColors.primarySoft : Colors.transparent,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                size: 20,
-                color: selected
-                    ? NephoraColors.primary
-                    : NephoraColors.textMuted,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected
-                      ? NephoraColors.primary
-                      : NephoraColors.textMuted,
+      flex: selected ? 17 : 10,
+      child: Tooltip(
+        message: label,
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 54,
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 9),
+            decoration: BoxDecoration(
+              gradient: selected
+                  ? const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        NephoraColors.primaryDeep,
+                        NephoraColors.primary,
+                      ],
+                    )
+                  : null,
+              color: selected ? null : const Color(0xFFF2F3F4),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  icon,
+                  size: 22,
+                  color: selected ? Colors.white : const Color(0xFF20252C),
                 ),
-              ),
-            ],
+                if (selected) ...[
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
       ),
