@@ -238,7 +238,7 @@ class _PantauHdPageState extends State<PantauHdPage> {
     return Row(
       children: [
         Expanded(
-          child: _PeriodPillDropdown(
+          child: NephoraPeriodDropdown(
             value: _selectedYear,
             items: HdMonitoringStore.availableYears,
             onChanged: (value) {
@@ -248,7 +248,7 @@ class _PantauHdPageState extends State<PantauHdPage> {
         ),
         const SizedBox(width: 14),
         Expanded(
-          child: _PeriodPillDropdown(
+          child: NephoraPeriodDropdown(
             value: _selectedMonth,
             items: HdMonitoringStore.availableMonths,
             onChanged: (value) {
@@ -466,59 +466,6 @@ class _PantauHdPageState extends State<PantauHdPage> {
               cards[2],
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PeriodPillDropdown extends StatelessWidget {
-  final String value;
-  final List<String> items;
-  final ValueChanged<String?> onChanged;
-
-  const _PeriodPillDropdown({
-    required this.value,
-    required this.items,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: NephoraColors.primarySoft,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(
-          color: NephoraColors.primary.withValues(alpha: 0.16),
-        ),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value,
-          isExpanded: true,
-          borderRadius: BorderRadius.circular(16),
-          dropdownColor: Colors.white,
-          icon: const Icon(
-            Icons.keyboard_arrow_down_rounded,
-            size: 20,
-            color: NephoraColors.primaryDeep,
-          ),
-          style: const TextStyle(
-            fontFamily: 'Poppins',
-            fontSize: 13.5,
-            fontWeight: FontWeight.w500,
-            color: NephoraColors.navy,
-          ),
-          items: items.map((item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(item),
-            );
-          }).toList(),
-          onChanged: onChanged,
         ),
       ),
     );
